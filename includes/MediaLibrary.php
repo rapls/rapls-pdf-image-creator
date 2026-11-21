@@ -67,6 +67,9 @@ final class MediaLibrary
         // Filter attachment image for PDFs
         add_filter('wp_get_attachment_image_src', [$this, 'filterAttachmentImageSrc'], 10, 4);
 
+        // Answer image_downsize() for a PDF before core looks for an icon file.
+        add_filter('image_downsize', [$this, 'filterImageDownsize'], 10, 3);
+
         // Add PDF thumbnail to attachment display
         add_filter('wp_get_attachment_image', [$this, 'filterAttachmentImage'], 10, 5);
 
@@ -370,6 +373,44 @@ final class MediaLibrary
         $thumbnail = wp_get_attachment_image_src($thumbnailId, $size, $icon);
 
         return false !== $thumbnail ? $thumbnail : $image;
+    }
+
+    /**
+     * Give a PDF's thumbnail to image_downsize()
+     *
+     * When image_downsize() has nothing for a PDF, wp_get_attachment_image_src()
+     * with $icon set asks wp_mime_type_icon() for an icon and then reads that
+     * file from wp-includes/images/media. filterMimeTypeIcon() answers with
+     * the thumbnail URL, so core went looking for the thumbnail's file name in
+     * that folder, and with WP_DEBUG on every lookup wrote three "Failed to
+     * open stream" warnings (seen after uploading a PDF on Media > Add New,
+     * WordPress 7.2). Answering here, as filterAttachmentImageSrc() would
+     * afterwards, means core never takes the icon route for such a PDF.
+     *
+     * @param mixed        $downsize     Short-circuit value; false lets core continue.
+     * @param mixed        $attachmentId Attachment ID, as the caller gave it
+     * @param string|int[] $size         Requested size
+     * @return mixed
+     */
+    public function filterImageDownsize($downsize, $attachmentId = 0, $size = 'medium')
+    {
+        if (false !== $downsize) {
+            return $downsize;
+        }
+
+        $attachmentId = (int) $attachmentId;
+        if ($attachmentId <= 0 || get_post_mime_type($attachmentId) !== 'application/pdf') {
+            return $downsize;
+        }
+
+        $thumbnailId = $this->generator->getThumbnailId($attachmentId);
+        if (!$thumbnailId || $thumbnailId === $attachmentId) {
+            return $downsize;
+        }
+
+        $thumbnail = image_downsize($thumbnailId, $size);
+
+        return false !== $thumbnail ? $thumbnail : $downsize;
     }
 
     /**

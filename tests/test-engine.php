@@ -33,7 +33,11 @@ use Rapls\PDFImageCreator\Engine\ImagickEngine;
 $engine = new ImagickEngine();
 $ref = new ReflectionClass($engine);
 function priv($engine, $ref, $name, ...$args) {
-    return $ref->getMethod($name)->invoke($engine, ...$args);
+    $method = $ref->getMethod($name);
+    if (PHP_VERSION_ID < 80100) {
+        $method->setAccessible(true);
+    }
+    return $method->invoke($engine, ...$args);
 }
 
 echo "--- format normalization ---\n";

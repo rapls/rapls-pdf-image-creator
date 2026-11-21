@@ -5,7 +5,7 @@ Donate link: https://buymeacoffee.com/rapls
 Tags: pdf, thumbnail, image, featured image, media
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.4.47
+Stable tag: 1.4.48
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -347,6 +347,9 @@ No other profile is bundled. CMYK profiles are read from the host when one is
 present and are never redistributed.
 
 == Changelog ==
+= 1.4.48 =
+* Fixed: with WP_DEBUG on, uploading a PDF on Media > Add New wrote six "Failed to open stream" warnings to the debug log. WordPress looked for the thumbnail's file name among its own file-type icons in wp-includes/images/media. A PDF with a thumbnail now gives WordPress the thumbnail before it goes looking for an icon. Nothing changes on screen.
+
 = 1.4.47 =
 * Added: where this server renders PDFs, the Status tab and Site Health's Info tab say what to ask your hosting provider about the Ghostscript vulnerability CVE-2026-39919. The plugin cannot tell whether the server's Ghostscript is fixed, so it does not judge it
 * Added: a FAQ entry about CVE-2026-39919: what it is, why PDFs reach Ghostscript, what to ask the host, and what denying PDFs in policy.xml stops
@@ -480,6 +483,9 @@ Keeping and deleting images
 The changes in 1.4.9 and earlier are listed on the plugin's page: https://raplsworks.com/plugins/rapls-pdf-image-creator/
 
 == Upgrade Notice ==
+
+= 1.4.48 =
+Stops six "Failed to open stream" warnings in the debug log after uploading a PDF on Media > Add New (WP_DEBUG only). Nothing changes on screen.
 
 = 1.4.47 =
 The Status tab and Site Health now say what to ask your host about the Ghostscript vulnerability CVE-2026-39919, which affects how PDFs are drawn on the server. See the FAQ.
