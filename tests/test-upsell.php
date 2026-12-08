@@ -27,6 +27,7 @@ function add_action($tag, $cb, $p = 10, $a = 1) { return true; }
 function esc_html_e($s, $d = null) { echo $s; }
 function esc_html__($s, $d = null) { return $s; }
 function esc_url($s) { return $s; }
+function get_user_locale() { return $GLOBALS['user_locale'] ?? 'en_US'; }
 function wp_nonce_url($url, $action = -1) { return $url . '&_wpnonce=test'; }
 function add_query_arg($key, $value = null, $url = '') {
     if (is_array($key)) {
@@ -65,7 +66,12 @@ $on = static function (): void {
 echo "=== A: the Plugins screen row ===\n";
 $upsell = new Upsell();
 $row = $upsell->pluginRowMeta(['Version 1'], RAPLS_PIC_PLUGIN_BASENAME);
-check('a link in this plugin\'s row, plugin-row', [count($row), false !== strpos($row[1], 'utm_medium=plugin-row'), false !== strpos($row[1], 'raplsworks.com/rapls-pdf-image-creator-pro/')], [2, true, true]);
+check('a link in this plugin\'s row, plugin-row / pro-link', [count($row), false !== strpos($row[1], 'utm_medium=plugin-row&utm_campaign=rapls-pdf-image-creator&utm_content=pro-link'), false !== strpos($row[1], 'raplsworks.com/rapls-pdf-image-creator-pro-en/?')], [2, true, true]);
+$GLOBALS['user_locale'] = 'ja';
+check('  ...the Japanese page for a Japanese administrator, same tags', [false !== strpos(Upsell::url('a'), 'raplsworks.com/rapls-pdf-image-creator-pro-ja/?utm_source=plugin'), false !== strpos(Upsell::url('b'), 'pro-ja/?'), false !== strpos(Upsell::url('b'), 'utm_content=pro-card')], [true, true, true]);
+$GLOBALS['user_locale'] = 'fr_FR';
+check('  ...the English page for every other language', false !== strpos(Upsell::url('b'), 'raplsworks.com/rapls-pdf-image-creator-pro-en/?'), true);
+unset($GLOBALS['user_locale']);
 check('  ...not in another plugin\'s row', $upsell->pluginRowMeta(['x'], 'other/other.php'), ['x']);
 check('  ...whatever another filter passed, passed on', $upsell->pluginRowMeta('not an array', RAPLS_PIC_PLUGIN_BASENAME), 'not an array');
 

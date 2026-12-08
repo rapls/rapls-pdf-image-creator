@@ -25,8 +25,11 @@ namespace Rapls\PDFImageCreator;
  */
 final class Upsell
 {
-    /** The add-on's sales page. Links carry UTM parameters; nothing is sent from the site. */
-    private const URL = 'https://raplsworks.com/rapls-pdf-image-creator-pro/';
+    /** The add-on's sales page, in English. Links carry UTM parameters; nothing is sent from the site. */
+    private const URL = 'https://raplsworks.com/rapls-pdf-image-creator-pro-en/';
+
+    /** The same page in Japanese, for an administrator whose own language is Japanese. */
+    private const URL_JA = 'https://raplsworks.com/rapls-pdf-image-creator-pro-ja/';
 
     /** The query argument and nonce action that dismiss D. */
     private const DISMISS = 'rapls_pic_dismiss_page_hint';
@@ -55,7 +58,7 @@ final class Upsell
      * Where each of the five places sits, as utm_medium and utm_content
      */
     private const PLACES = [
-        'a' => ['plugin-row', ''],
+        'a' => ['plugin-row', 'pro-link'],
         'b' => ['settings', 'pro-card'],
         'c' => ['settings', 'status-options'],
         'd' => ['settings', 'hint-page'],
@@ -63,15 +66,16 @@ final class Upsell
     ];
 
     /**
-     * The sales page, tagged with where the link was
+     * The sales page in the administrator's language, tagged with where the link was
      *
      * @param string $place a to e: which of the five places.
      */
     public static function url(string $place): string
     {
         [$medium, $content] = self::PLACES[$place] ?? ['settings', ''];
+        $page = 0 === strpos((string) get_user_locale(), 'ja') ? self::URL_JA : self::URL;
 
-        return self::utmUrl(self::URL, $medium, $content);
+        return self::utmUrl($page, $medium, $content);
     }
 
     /**
