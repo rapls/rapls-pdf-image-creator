@@ -5,7 +5,7 @@ Donate link: https://buymeacoffee.com/rapls
 Tags: pdf, thumbnail, image, featured image, media
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.4.48
+Stable tag: 1.4.49
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -347,6 +347,11 @@ No other profile is bundled. CMYK profiles are read from the host when one is
 present and are never redistributed.
 
 == Changelog ==
+= 1.4.49 =
+* Changed: the links about the optional add-on open its page in Japanese when your own WordPress language is Japanese, and in English otherwise. Until now they opened the same page for everyone.
+* Changed: those links carry a tag saying which link was followed (the Plugins screen, the settings card, and so on). The plugin itself still sends nothing anywhere.
+* Fixed: the plugin's "Visit plugin site" link pointed to an address that no longer exists and relied on a redirect.
+
 = 1.4.48 =
 * Fixed: with WP_DEBUG on, uploading a PDF on Media > Add New wrote six "Failed to open stream" warnings to the debug log. WordPress looked for the thumbnail's file name among its own file-type icons in wp-includes/images/media. A PDF with a thumbnail now gives WordPress the thumbnail before it goes looking for an icon. Nothing changes on screen.
 
@@ -483,6 +488,9 @@ Keeping and deleting images
 The changes in 1.4.9 and earlier are listed on the plugin's page: https://raplsworks.com/plugins/rapls-pdf-image-creator/
 
 == Upgrade Notice ==
+
+= 1.4.49 =
+Links about the optional add-on now open its page in your language. Nothing changes in how thumbnails are made.
 
 = 1.4.48 =
 Stops six "Failed to open stream" warnings in the debug log after uploading a PDF on Media > Add New (WP_DEBUG only). Nothing changes on screen.
