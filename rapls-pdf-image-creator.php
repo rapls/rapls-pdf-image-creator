@@ -10,7 +10,7 @@
  *
  * @wordpress-plugin
  * Plugin Name: Rapls PDF Image Creator – PDF Thumbnails & Featured Images
- * Plugin URI:  https://raplsworks.com/plugins/rapls-pdf-image-creator/
+ * Plugin URI:  https://raplsworks.com/plugins/guide-rapls-pdf-image-creator/
  * Description: The first page of each uploaded PDF becomes an image in every registered size, ready to use as a post cover or inside content. Needs ImageMagick.
  * Version:     1.4.48
  * Author:      Rapls Works

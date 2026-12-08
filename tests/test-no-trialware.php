@@ -105,7 +105,7 @@ foreach ($forbidden as $needle => $description) {
 $outside = [];
 foreach ($files as $file) {
     $contents = (string) file_get_contents($file);
-    if ($file !== $upsellFile && (preg_match($addOnUrl, $contents) || false !== strpos($contents, 'utm_source=pic-free'))) {
+    if ($file !== $upsellFile && (preg_match($addOnUrl, $contents) || false !== strpos($contents, 'utm_campaign=rapls-pdf-image-creator'))) {
         $outside[] = str_replace(RAPLS_PIC_PLUGIN_DIR, '', $file);
     }
 }

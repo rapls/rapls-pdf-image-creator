@@ -65,7 +65,7 @@ $on = static function (): void {
 echo "=== A: the Plugins screen row ===\n";
 $upsell = new Upsell();
 $row = $upsell->pluginRowMeta(['Version 1'], RAPLS_PIC_PLUGIN_BASENAME);
-check('a link in this plugin\'s row, campaign a', [count($row), false !== strpos($row[1], 'utm_campaign=a'), false !== strpos($row[1], 'raplsworks.com/rapls-pdf-image-creator-pro/')], [2, true, true]);
+check('a link in this plugin\'s row, plugin-row', [count($row), false !== strpos($row[1], 'utm_medium=plugin-row'), false !== strpos($row[1], 'raplsworks.com/rapls-pdf-image-creator-pro/')], [2, true, true]);
 check('  ...not in another plugin\'s row', $upsell->pluginRowMeta(['x'], 'other/other.php'), ['x']);
 check('  ...whatever another filter passed, passed on', $upsell->pluginRowMeta('not an array', RAPLS_PIC_PLUGIN_BASENAME), 'not an array');
 
@@ -76,7 +76,7 @@ check('says first that this page stays free, then what the add-on does and needs
     strpos($card, 'stays free') < strpos($card, '<h3>'),
     false !== strpos($card, 'exec or proc_open'),
     false !== strpos($card, '14-day money-back'),
-    false !== strpos($card, 'utm_campaign=b'),
+    false !== strpos($card, 'utm_medium=settings&utm_campaign=rapls-pdf-image-creator&utm_content=pro-card'),
 ], [true, true, true, true, true]);
 
 echo "\n=== C: the Status tab, beside the free options ===\n";
@@ -85,7 +85,7 @@ check('three options at once, the add-on third, with why this plugin cannot', [
     substr_count($options, '<li>'),
     strpos($options, 'Ask your hosting provider') < strpos($options, 'optional add-on (paid)'),
     false !== strpos($options, 'WordPress.org does not allow plugins in its directory to start other programs'),
-    false !== strpos($options, 'utm_campaign=c'),
+    false !== strpos($options, 'utm_content=status-options'),
 ], [3, true, true, true]);
 // Whether this server forbids starting programs is read from ini_get(); the
 // test process cannot change disable_functions, so the reading is tested
@@ -99,13 +99,13 @@ check('  ...with no "What to do" above, option 1 does not point to it', [false !
 
 echo "\n=== E: one line on the Status tab where this server renders PDFs ===\n";
 $note = $out([Upsell::class, 'renderStatusNote']);
-check('a short line that says everything here works, campaign e', [false !== strpos($note, 'everything here works as it is'), false !== strpos($note, 'utm_campaign=e'), false !== strpos($note, '<h3>')], [true, true, true]);
+check('a short line that says everything here works, status-note', [false !== strpos($note, 'everything here works as it is'), false !== strpos($note, 'utm_content=status-note'), false !== strpos($note, '<h3>')], [true, true, true]);
 
 echo "\n=== D: once, under the page-number field ===\n";
 $GLOBALS['user_meta'] = [];
 check('not while the page is the first', $out(static function () { Upsell::renderPageHint(0); }), '');
 $hint = $out(static function () { Upsell::renderPageHint(2); });
-check('  ...after it was changed: a line, a link and a way to dismiss it', [false !== strpos($hint, 'every PDF'), false !== strpos($hint, 'utm_campaign=d'), false !== strpos($hint, 'rapls_pic_dismiss_page_hint')], [true, true, true]);
+check('  ...after it was changed: a line, a link and a way to dismiss it', [false !== strpos($hint, 'every PDF'), false !== strpos($hint, 'utm_content=hint-page'), false !== strpos($hint, 'rapls_pic_dismiss_page_hint')], [true, true, true]);
 $GLOBALS['caps'] = false;
 check('  ...not to someone who cannot change the settings', $out(static function () { Upsell::renderPageHint(2); }), '');
 $GLOBALS['caps'] = true;

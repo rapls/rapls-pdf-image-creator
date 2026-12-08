@@ -52,20 +52,50 @@ final class Upsell
     }
 
     /**
-     * The sales page, with where the link was
-     *
-     * @param string $campaign a to e: which of the five places.
+     * Where each of the five places sits, as utm_medium and utm_content
      */
-    public static function url(string $campaign): string
+    private const PLACES = [
+        'a' => ['plugin-row', ''],
+        'b' => ['settings', 'pro-card'],
+        'c' => ['settings', 'status-options'],
+        'd' => ['settings', 'hint-page'],
+        'e' => ['settings', 'status-note'],
+    ];
+
+    /**
+     * The sales page, tagged with where the link was
+     *
+     * @param string $place a to e: which of the five places.
+     */
+    public static function url(string $place): string
     {
-        return add_query_arg(
-            [
-                'utm_source' => 'pic-free',
-                'utm_medium' => 'plugin',
-                'utm_campaign' => $campaign,
-            ],
-            self::URL
-        );
+        [$medium, $content] = self::PLACES[$place] ?? ['settings', ''];
+
+        return self::utmUrl(self::URL, $medium, $content);
+    }
+
+    /**
+     * Tag a raplsworks.com link so a visit from inside the plugin can be told
+     * apart in the site's analytics. Nothing is sent: the tags are part of the
+     * link the administrator chooses to follow, and name only where it sits.
+     * Only for raplsworks.com -- never WordPress.org, GitHub or anyone else.
+     *
+     * @param string $url     raplsworks.com URL (an existing query string is kept).
+     * @param string $medium  Where the link sits: settings, plugin-row, ...
+     * @param string $content Which of several links in the same place, if any.
+     */
+    public static function utmUrl(string $url, string $medium, string $content = ''): string
+    {
+        $args = [
+            'utm_source' => 'plugin',
+            'utm_medium' => $medium,
+            'utm_campaign' => 'rapls-pdf-image-creator',
+        ];
+        if ('' !== $content) {
+            $args['utm_content'] = $content;
+        }
+
+        return add_query_arg($args, $url);
     }
 
     /**
